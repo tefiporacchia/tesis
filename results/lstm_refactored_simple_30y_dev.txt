@@ -1,0 +1,45 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Nombre: simple_30y_dev
+  - Arquitectura: simple
+  - Lookback: 1560 semanas (30.0 años)
+  - Épocas: 50
+  - Batch Size: 16
+  - Learning Rate: 0.001
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1953-07-05
+  - Validación: 1953-07-12 a 1968-06-16
+  - MAE: 2.68°C
+  - RMSE: 3.30°C
+  - MAPE: 17.85%
+  - R²: 0.5643
+
+Fold 2:
+  - Entrenamiento: 1931-02-08 a 1975-12-07
+  - Validación: 1975-12-14 a 1990-11-18
+  - MAE: 2.71°C
+  - RMSE: 3.34°C
+  - MAPE: 17.92%
+  - R²: 0.5532
+
+Fold 3:
+  - Entrenamiento: 1953-07-12 a 1998-05-10
+  - Validación: 1998-05-17 a 2013-04-21
+  - MAE: 2.57°C
+  - RMSE: 3.21°C
+  - MAPE: 17.12%
+  - R²: 0.5839
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 3
+
+MAE promedio: 2.65°C ± 0.06°C
+RMSE promedio: 3.28°C ± 0.06°C
+MAPE promedio: 17.63% ± 0.36%
+R² promedio: 0.5671 ± 0.0127

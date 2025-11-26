@@ -1,0 +1,44 @@
+EVALUACIÓN LSTM CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Arquitectura: balanced
+  - Lookback: 52 semanas (1.0 años)
+  - Épocas: 100
+  - Batch size: 32
+  - Learning rate: 0.001
+  - Training años: 30
+  - Prediction años: 15
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Período entrenamiento: 1908-09-06 a 1953-07-05
+  - MAE: 1.75°C
+  - RMSE: 2.21°C
+  - MAPE: 11.27%
+  - R²: 0.8016
+  - Tiempo entrenamiento: 72.0s
+  - Parámetros modelo: 154,124
+
+Fold 2:
+  - Período entrenamiento: 1953-07-12 a 1998-05-10
+  - MAE: 1.49°C
+  - RMSE: 1.90°C
+  - MAPE: 10.21%
+  - R²: 0.8549
+  - Tiempo entrenamiento: 71.2s
+  - Parámetros modelo: 154,124
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 2
+
+MAE promedio: 1.62°C ± 0.13°C
+RMSE promedio: 2.05°C ± 0.15°C
+MAPE promedio: 10.74% ± 0.53%
+R² promedio: 0.8283 ± 0.0267
+Tiempo promedio: 71.6s ± 0.4s
+
+Mejor fold: 2 (MAE: 1.49°C)
+Peor fold: 1 (MAE: 1.75°C)

@@ -1,0 +1,37 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1958-06-29
+  - Validación: 1958-07-06 a 1973-06-10
+  - MAE: 1.94°C
+  - RMSE: 2.40°C
+  - MAPE: 13.49%
+  - R²: 0.7645
+
+Fold 2:
+  - Entrenamiento: 1933-08-06 a 1983-05-29
+  - Validación: 1983-06-05 a 1998-05-10
+  - MAE: 1.67°C
+  - RMSE: 2.10°C
+  - MAPE: 12.01%
+  - R²: 0.8232
+
+Fold 3:
+  - Entrenamiento: 1958-07-06 a 2008-04-27
+  - Validación: 2008-05-04 a 2023-04-09
+  - MAE: 1.56°C
+  - RMSE: 2.01°C
+  - MAPE: 10.35%
+  - R²: 0.8482
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 3
+
+MAE promedio: 1.72°C ± 0.16°C
+RMSE promedio: 2.17°C ± 0.17°C
+MAPE promedio: 11.95% ± 1.28%
+R² promedio: 0.8119 ± 0.0351

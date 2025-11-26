@@ -1,0 +1,29 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Nombre: simple_15y_aggressive_lr
+  - Arquitectura: simple
+  - Lookback: 780 semanas (15.0 años)
+  - Épocas: 50
+  - Batch Size: 32
+  - Learning Rate: 0.01
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1993-05-16
+  - Validación: 1993-05-23 a 2008-04-27
+  - MAE: 1.54°C
+  - RMSE: 1.96°C
+  - MAPE: 10.27%
+  - R²: 0.8395
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 1
+
+MAE promedio: 1.54°C ± 0.00°C
+RMSE promedio: 1.96°C ± 0.00°C
+MAPE promedio: 10.27% ± 0.00%
+R² promedio: 0.8395 ± 0.0000

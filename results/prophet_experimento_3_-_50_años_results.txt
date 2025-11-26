@@ -1,0 +1,35 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Model Type: Prophet
+  - Changepoint Prior Scale: 0.05
+  - Seasonality Prior Scale: 0.05
+  - Yearly Seasonality: True
+  - Weekly Seasonality: False
+  - Daily Seasonality: False
+  - Training Years: 50
+  - Validation Years: 15
+  - Overlapping Folds: False
+
+Experimento: Experimento 3 - 50 años
+changepoint_prior_scale: 0.05
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1958-06-29
+  - Validación: 1958-07-06 a 1973-06-10
+  - MAE: 1.77°C
+  - RMSE: 2.22°C
+  - MAPE: 11.50%
+  - R²: 0.7999
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 1
+
+MAE promedio: 1.77°C ± 0.00°C
+RMSE promedio: 2.22°C ± 0.00°C
+MAPE promedio: 11.50% ± 0.00%
+R² promedio: 0.7999 ± 0.0000

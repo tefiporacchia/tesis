@@ -1,0 +1,45 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Nombre: balanced_30y_dev
+  - Arquitectura: balanced
+  - Lookback: 1560 semanas (30.0 años)
+  - Épocas: 50
+  - Batch Size: 8
+  - Learning Rate: 0.001
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1953-07-05
+  - Validación: 1953-07-12 a 1968-06-16
+  - MAE: 2.63°C
+  - RMSE: 3.29°C
+  - MAPE: 17.09%
+  - R²: 0.5666
+
+Fold 2:
+  - Entrenamiento: 1931-02-08 a 1975-12-07
+  - Validación: 1975-12-14 a 1990-11-18
+  - MAE: 2.65°C
+  - RMSE: 3.32°C
+  - MAPE: 17.02%
+  - R²: 0.5603
+
+Fold 3:
+  - Entrenamiento: 1953-07-12 a 1998-05-10
+  - Validación: 1998-05-17 a 2013-04-21
+  - MAE: 2.55°C
+  - RMSE: 3.17°C
+  - MAPE: 16.53%
+  - R²: 0.5918
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 3
+
+MAE promedio: 2.61°C ± 0.04°C
+RMSE promedio: 3.26°C ± 0.06°C
+MAPE promedio: 16.88% ± 0.25%
+R² promedio: 0.5729 ± 0.0136

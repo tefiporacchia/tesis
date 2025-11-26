@@ -1,0 +1,37 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Nombre: balanced_52w_100ep_32bs
+  - Arquitectura: balanced
+  - Lookback: 52 semanas (1.0 años)
+  - Épocas: 100
+  - Batch Size: 32
+  - Learning Rate: 0.001
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1948-07-11
+  - Validación: 1948-07-18 a 1963-06-23
+  - MAE: 1.66°C
+  - RMSE: 2.15°C
+  - MAPE: 11.08%
+  - R²: 0.8194
+
+Fold 2:
+  - Entrenamiento: 1963-06-30 a 2003-05-04
+  - Validación: 2003-05-11 a 2018-04-15
+  - MAE: 1.54°C
+  - RMSE: 1.98°C
+  - MAPE: 10.20%
+  - R²: 0.8457
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 2
+
+MAE promedio: 1.60°C ± 0.06°C
+RMSE promedio: 2.06°C ± 0.08°C
+MAPE promedio: 10.64% ± 0.44%
+R² promedio: 0.8326 ± 0.0131

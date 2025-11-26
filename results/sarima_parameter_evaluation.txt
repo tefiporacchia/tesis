@@ -1,0 +1,27 @@
+EVALUACIÓN DE PARÁMETROS SARIMA
+==================================================
+
+Configuración del experimento:
+  - Datos: Serie temporal semanal
+  - Total de observaciones: 5986
+  - Modelos evaluados: 8
+
+MODELO RECOMENDADO:
+  SARIMA(1, 1, 1)(2, 1, 2, 52)
+  MAE: 1.743°C
+  RMSE: 2.456°C
+  MAPE: 10.08%
+  R²: 0.8087
+  AIC: 25037.49
+  BIC: 25084.06
+
+TOP 10 MODELOS POR MAE:
+--------------------------------------------------------------------------------
+ 1. SARIMA(1, 1, 1)(2, 1, 2, 52) MAE: 1.743 R²: 0.8087 AIC: 25037.5
+ 2. SARIMA(1, 1, 1)(2, 1, 1, 52) MAE: 1.745 R²: 0.8080 AIC: 25054.6
+ 3. SARIMA(2, 1, 1)(2, 1, 1, 52) MAE: 1.749 R²: 0.8072 AIC: 25032.9
+ 4. SARIMA(1, 1, 1)(1, 1, 2, 52) MAE: 1.750 R²: 0.8079 AIC: 25025.1
+ 5. SARIMA(2, 1, 1)(2, 1, 2, 52) MAE: 1.750 R²: 0.8073 AIC: 25018.6
+ 6. SARIMA(1, 1, 1)(1, 1, 1, 52) MAE: 1.753 R²: 0.8076 AIC: 25256.7
+ 7. SARIMA(2, 1, 1)(1, 1, 2, 52) MAE: 1.755 R²: 0.8066 AIC: 25006.2
+ 8. SARIMA(2, 1, 1)(1, 1, 1, 52) MAE: 1.760 R²: 0.8062 AIC: 25237.9

@@ -1,0 +1,29 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Nombre: simple_20y_fast
+  - Arquitectura: simple
+  - Lookback: 1040 semanas (20.0 años)
+  - Épocas: 50
+  - Batch Size: 32
+  - Learning Rate: 0.001
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1988-05-22
+  - Validación: 1988-05-29 a 2003-05-04
+  - MAE: 1.54°C
+  - RMSE: 1.94°C
+  - MAPE: 10.37%
+  - R²: 0.8459
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 1
+
+MAE promedio: 1.54°C ± 0.00°C
+RMSE promedio: 1.94°C ± 0.00°C
+MAPE promedio: 10.37% ± 0.00%
+R² promedio: 0.8459 ± 0.0000

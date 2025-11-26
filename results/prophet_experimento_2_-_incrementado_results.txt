@@ -1,0 +1,67 @@
+EVALUACIÓN CON FOLDS TEMPORALES
+==================================================
+
+CONFIGURACIÓN DEL MODELO:
+  - Model Type: Prophet
+  - Changepoint Prior Scale: 0.1
+  - Seasonality Prior Scale: 0.05
+  - Yearly Seasonality: True
+  - Weekly Seasonality: False
+  - Daily Seasonality: False
+  - Training Years: 30
+  - Validation Years: 15
+  - Overlapping Folds: True
+
+Experimento: Experimento 2 - Incrementado
+changepoint_prior_scale: 0.1
+
+RESULTADOS POR FOLD:
+--------------------
+Fold 1:
+  - Entrenamiento: 1908-09-06 a 1938-07-24
+  - Validación: 1938-07-31 a 1953-07-05
+  - MAE: 1.78°C
+  - RMSE: 2.24°C
+  - MAPE: 11.41%
+  - R²: 0.7953
+
+Fold 2:
+  - Entrenamiento: 1923-08-19 a 1953-07-05
+  - Validación: 1953-07-12 a 1968-06-16
+  - MAE: 1.64°C
+  - RMSE: 2.09°C
+  - MAPE: 11.44%
+  - R²: 0.8258
+
+Fold 3:
+  - Entrenamiento: 1938-07-31 a 1968-06-16
+  - Validación: 1968-06-23 a 1983-05-29
+  - MAE: 1.64°C
+  - RMSE: 2.07°C
+  - MAPE: 10.76%
+  - R²: 0.8233
+
+Fold 4:
+  - Entrenamiento: 1953-07-12 a 1983-05-29
+  - Validación: 1983-06-05 a 1998-05-10
+  - MAE: 1.51°C
+  - RMSE: 1.92°C
+  - MAPE: 10.66%
+  - R²: 0.8516
+
+Fold 5:
+  - Entrenamiento: 1968-06-23 a 1998-05-10
+  - Validación: 1998-05-17 a 2013-04-21
+  - MAE: 1.50°C
+  - RMSE: 1.90°C
+  - MAPE: 10.42%
+  - R²: 0.8545
+
+ESTADÍSTICAS CONSOLIDADAS:
+-------------------------
+Folds evaluados: 5
+
+MAE promedio: 1.61°C ± 0.10°C
+RMSE promedio: 2.04°C ± 0.13°C
+MAPE promedio: 10.94% ± 0.41%
+R² promedio: 0.8301 ± 0.0216

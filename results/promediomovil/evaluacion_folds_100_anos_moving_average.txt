@@ -1,0 +1,19 @@
+EVALUACIÓN MOVING AVERAGE - FOLD DE 100 AÑOS
+==========================================
+HECHO CON FORMULA PREVIA
+
+Configuración:
+  - Años de entrenamiento: 100
+  - Semanas de entrenamiento: 5200
+  - Semanas de validación: 786
+
+Períodos:
+  - Entrenamiento: 1908-09-06 a 2008-04-27
+  - Validación: 2008-05-04 a 2023-05-21
+
+Métricas:
+  - MAE: 1.61°C
+  - RMSE: 2.06°C
+  - MAPE: 10.82%
+  - R²: 0.8393
+  - Tendencia calculada: 0.012921°C/año

@@ -1,0 +1,59 @@
+EVALUACIÓN MOVING AVERAGE - FOLDS DE 50 AÑOS
+==========================================
+
+Configuración:
+  - Años de entrenamiento por fold: 50
+  - Paso entre folds: 10 años
+  - Número total de folds: 6
+
+Métricas Promedio:
+  - MAE: 1.61°C
+  - RMSE: 2.03°C
+  - MAPE: 11.05%
+  - R²: 0.8332
+  - Estabilidad tendencia (σ): 0.005198°C/año
+
+Resultados por Fold:
+================================================================================
+
+Fold 1:
+  Entrenamiento: 1908-09-06 a 1958-06-29
+  Validación: 1958-07-06 a 1973-06-10
+  MAE: 1.81°C, RMSE: 2.25°C
+  MAPE: 12.44%, R²: 0.7936
+  Tendencia: 0.026510°C/año, Año base: 1908
+
+Fold 2:
+  Entrenamiento: 1918-08-25 a 1968-06-16
+  Validación: 1968-06-23 a 1983-05-29
+  MAE: 1.68°C, RMSE: 2.10°C
+  MAPE: 11.37%, R²: 0.8177
+  Tendencia: 0.018574°C/año, Año base: 1918
+
+Fold 3:
+  Entrenamiento: 1928-08-12 a 1978-06-04
+  Validación: 1978-06-11 a 1993-05-16
+  MAE: 1.52°C, RMSE: 1.93°C
+  MAPE: 10.66%, R²: 0.8504
+  Tendencia: 0.013603°C/año, Año base: 1928
+
+Fold 4:
+  Entrenamiento: 1938-07-31 a 1988-05-22
+  Validación: 1988-05-29 a 2003-05-04
+  MAE: 1.54°C, RMSE: 1.94°C
+  MAPE: 10.74%, R²: 0.8461
+  Tendencia: 0.011096°C/año, Año base: 1938
+
+Fold 5:
+  Entrenamiento: 1948-07-18 a 1998-05-10
+  Validación: 1998-05-17 a 2013-04-21
+  MAE: 1.57°C, RMSE: 1.97°C
+  MAPE: 11.05%, R²: 0.8423
+  Tendencia: 0.012646°C/año, Año base: 1948
+
+Fold 6:
+  Entrenamiento: 1958-07-06 a 2008-04-27
+  Validación: 2008-05-04 a 2023-04-09
+  MAE: 1.55°C, RMSE: 2.00°C
+  MAPE: 10.08%, R²: 0.8494
+  Tendencia: 0.014000°C/año, Año base: 1958
