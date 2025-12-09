@@ -1,18 +1,33 @@
 #!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+Ejecutar LSTM Refactorizado - Using BaseFoldEvaluator with predefined configurations
+Same functionality as ejecutar_lstm_folds.py + lstm_folds_evaluator.py but refactored
+"""
+
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
 """
 Ejecutar LSTM Refactorizado - Using BaseFoldEvaluator with predefined configurations
 Same functionality as ejecutar_lstm_folds.py + lstm_folds_evaluator.py but refactored
 """
 
 import sys
-import os
-import numpy as np
+from pathlib import Path
 
-# Add path for imports
-sys.path.append(os.path.join(os.path.dirname(__file__), '../..'))
+# Add project root to path using pyprojroot (professional approach)
+try:
+    import pyprojroot
+    project_root = Path(pyprojroot.here())
+    sys.path.insert(0, str(project_root))
+except ImportError:
+    # Fallback if pyprojroot not available
+    project_root = Path(__file__).parent.parent
+    sys.path.insert(0, str(project_root))
 
-from lstm_fold_evaluator_refactored import LSTMFoldEvaluatorRefactored
-from lstm_configuraciones import obtener_configuracion
+from src.evaluators.lstm_fold_evaluator_refactored import LSTMFoldEvaluatorRefactored
+from src.evaluators.configs.lstm_configuraciones import obtener_configuracion
+from src.utils.paths import get_data_path, get_results_path
 
 
 def main():
@@ -24,9 +39,9 @@ def main():
         if len(sys.argv) < 2:
             print("Error: Debes especificar una configuración")
             print("\n Ejemplos:")
-            print("   python ejecutar_lstm_refactored.py balanced_52w_100ep_32bs")
-            print("   python ejecutar_lstm_refactored.py simple_104w_200ep_32bs")
-            print("   python ejecutar_lstm_refactored.py balanced_260w_300ep_32bs_50yr")
+            print("   python train_lstm.py balanced_52w_100ep_32bs")
+            print("   python train_lstm.py simple_104w_200ep_32bs")
+            print("   python train_lstm.py balanced_260w_300ep_32bs_50yr")
             return
             
         config_name = sys.argv[1]
@@ -37,7 +52,7 @@ def main():
         if not config:
             print(f"❌ Configuración '{config_name}' no encontrada.")
             print("💡 Ejemplo de uso:")
-            print("   python ejecutar_lstm_refactored.py balanced_52w_100ep_32bs")
+            print("   python train_lstm.py balanced_52w_100ep_32bs")
             return
         
         print(f"\n🔧 Configuración seleccionada: {config['name']}")
@@ -59,7 +74,7 @@ def main():
         # Create refactored evaluator with configuration parameters
         sequential_training = config.get('sequential_training', False)
         evaluador = LSTMFoldEvaluatorRefactored(
-            data_path='../../data/CABA_INTERPOLATED.csv',
+            data_path=str(get_data_path()),
             architecture=config['architecture'],
             lookback_weeks=config['lookback_weeks'],
             epochs=config['epochs'],
@@ -80,7 +95,7 @@ def main():
             # Note: Statistics already calculated and printed by evaluador.evaluar_folds()
             
             # Save results using evaluator method - eliminates code duplication
-            filename = f'../../results/lstm_refactored_{config["name"]}.txt'
+            filename = str(get_results_path('lstm', f'lstm_refactored_{config["name"]}.txt'))
             
             # Model-specific information for LSTM
             model_info = {

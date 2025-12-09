@@ -6,14 +6,10 @@ Example of how much code can be shared across models
 
 import time
 import numpy as np
-import sys
-import os
+from pathlib import Path
 
-# Add parent directory to path FIRST
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
-from models.lstm_core import LSTMCore
-from base_fold_evaluator import BaseFoldEvaluator
+from src.models.lstm_core import LSTMCore
+from src.evaluators.base_fold_evaluator import BaseFoldEvaluator
 
 
 class LSTMFoldEvaluatorRefactored(BaseFoldEvaluator):
@@ -23,7 +19,7 @@ class LSTMFoldEvaluatorRefactored(BaseFoldEvaluator):
     No code duplication - uses shared LSTMCore components.
     """
     
-    def __init__(self, data_path='../../data/CABA_INTERPOLATED.csv',
+    def __init__(self, data_path=None,
                  architecture='balanced', lookback_weeks=52, epochs=100,
                  batch_size=32, learning_rate=0.001, sequential_training=False):
         # Model configuration

@@ -10,6 +10,9 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from abc import ABC, abstractmethod
 from typing import List, Dict, Tuple, Optional
 import os
+from pathlib import Path
+
+from src.utils.paths import get_data_path
 
 
 class BaseFoldEvaluator(ABC):
@@ -18,8 +21,12 @@ class BaseFoldEvaluator(ABC):
     Provides common fold generation and metrics calculation
     """
     
-    def __init__(self, data_path: str = '../../data/CABA_INTERPOLATED.csv'):
-        self.data_path = data_path
+    def __init__(self, data_path: Optional[str] = None):
+        if data_path is None:
+            # Use professional path resolution
+            self.data_path = str(get_data_path())
+        else:
+            self.data_path = data_path
         self.serie_weekly = None
         self.resultados_folds = []
         self._load_data()
@@ -285,7 +292,8 @@ class BaseFoldEvaluator(ABC):
             
         try:
             # Create directory if needed
-            os.makedirs(os.path.dirname(filename), exist_ok=True)
+            file_path = Path(filename)
+            file_path.parent.mkdir(parents=True, exist_ok=True)
             
             with open(filename, 'w', encoding='utf-8') as f:
                 f.write("EVALUACIÓN CON FOLDS TEMPORALES\n")

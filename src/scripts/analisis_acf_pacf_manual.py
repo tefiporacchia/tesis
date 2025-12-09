@@ -7,7 +7,8 @@ from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
 from statsmodels.tsa.stattools import acf, pacf
 
 def load_data():
-    df = pd.read_csv('data/CABA_INTERPOLATED.csv')
+    from src.utils.paths import get_data_path
+    df = pd.read_csv(get_data_path())
     df['fecha_dt'] = pd.to_datetime(df['Date'])
     df = df.sort_values('fecha_dt')
     

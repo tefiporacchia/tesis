@@ -7,14 +7,11 @@ Shows how different models can share the same fold architecture
 import pandas as pd
 import numpy as np
 import warnings
-import sys
-import os
 
-# Add parent directory to path
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
+from src.models.sarima_core import SARIMACore
+from src.evaluators.base_fold_evaluator import BaseFoldEvaluator
+from src.utils.paths import get_results_path
 
-from models.sarima_core import SARIMACore
-from base_fold_evaluator import BaseFoldEvaluator
 warnings.filterwarnings('ignore')
 
 
@@ -24,7 +21,7 @@ class SARIMAFoldEvaluatorRefactored(BaseFoldEvaluator):
     Only ~30 lines vs 400+ lines in original!
     """
     
-    def __init__(self, data_path='../../data/CABA_INTERPOLATED.csv',
+    def __init__(self, data_path=None,
                  order=(1, 1, 1), seasonal_order=(2, 1, 1, 52)):
         self.order = order
         self.seasonal_order = seasonal_order
@@ -74,9 +71,11 @@ if __name__ == "__main__":
     )
     
     # Save with SARIMA-specific information
+    filename = get_results_path('sarima', 'sarima_refactored_results.txt')
+    
     model_info = {
         'Modelo': f'SARIMA{evaluator.order}{evaluator.seasonal_order}',
         'Orden': str(evaluator.order),
         'Orden_estacional': str(evaluator.seasonal_order)
     }
-    evaluator.guardar_resultados('results/sarima_refactored_results.txt', model_info=model_info)
+    evaluator.guardar_resultados(str(filename), model_info=model_info)

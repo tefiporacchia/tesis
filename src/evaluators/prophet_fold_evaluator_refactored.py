@@ -3,16 +3,12 @@
 Prophet Fold Evaluator Refactored - usando ProphetCore
 """
 
-import os
-import sys
 import time
 import numpy as np
 
-# Add parent directory to path FIRST
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
-from models.prophet_core import ProphetCore
-from base_fold_evaluator import BaseFoldEvaluator
+from src.models.prophet_core import ProphetCore
+from src.evaluators.base_fold_evaluator import BaseFoldEvaluator
+from src.utils.paths import get_results_path
 
 
 class ProphetFoldEvaluatorRefactored(BaseFoldEvaluator):
@@ -21,7 +17,7 @@ class ProphetFoldEvaluatorRefactored(BaseFoldEvaluator):
     """
     
     def __init__(self, changepoint_prior_scale=0.05, 
-                 data_path='../../data/CABA_INTERPOLATED.csv'):
+                 data_path=None):
         """
         Initialize Prophet fold evaluator
         
@@ -95,8 +91,10 @@ if __name__ == "__main__":
     
     # Save results with model info
     if resultados:
+        filename = get_results_path('prophet', 'prophet_refactored_results.txt')
+        
         evaluator.guardar_resultados(
-            resultados, 
+            str(filename),
             model_info={
                 'model_type': 'Prophet',
                 'changepoint_prior_scale': evaluator.changepoint_prior_scale,

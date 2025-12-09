@@ -17,6 +17,7 @@ torch==2.0.1
 
 # Utilidades
 python-dotenv==1.0.0
+pyprojroot==0.3.0
 
 # Series temporales
 statsmodels==0.14.0

@@ -1,17 +1,23 @@
 import pandas as pd
 import numpy as np
 from datetime import datetime
+from pathlib import Path
 
-def load_temperature_data(archivo_csv='data/CABA_INTERPOLATED.csv'):
+from .paths import get_data_path
+
+def load_temperature_data(archivo_csv=None):
     """
     Load temperature data from CSV file and prepare it for analysis
     
     Args:
-        archivo_csv (str): Path to the CSV file
+        archivo_csv (str, optional): Path to the CSV file. If None, uses default path.
         
     Returns:
         pd.DataFrame: Processed DataFrame with temperature data
     """
+    if archivo_csv is None:
+        archivo_csv = get_data_path()
+    
     df = pd.read_csv(archivo_csv)
     
     # Convert date column to datetime

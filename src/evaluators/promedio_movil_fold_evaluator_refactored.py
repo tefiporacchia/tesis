@@ -7,13 +7,10 @@ Clean separation: evaluation logic vs model calculations
 
 import pandas as pd
 import numpy as np
-import sys
-import os
 
-sys.path.append(os.path.join(os.path.dirname(__file__), '..'))
-
-from models.promedio_movil_core import PromedioMovilCore
-from base_fold_evaluator import BaseFoldEvaluator
+from src.models.promedio_movil_core import PromedioMovilCore
+from src.evaluators.base_fold_evaluator import BaseFoldEvaluator
+from src.utils.paths import get_results_path
 
 
 class PromedioMovilFoldEvaluatorRefactored(BaseFoldEvaluator):
@@ -23,7 +20,7 @@ class PromedioMovilFoldEvaluatorRefactored(BaseFoldEvaluator):
     No code duplication - uses shared PromedioMovilCore components
     """
     
-    def __init__(self, data_path='../../data/CABA_INTERPOLATED.csv', ventana_estacional=52):
+    def __init__(self, data_path=None, ventana_estacional=52):
 
         self.ventana_estacional = ventana_estacional
         
@@ -70,6 +67,8 @@ if __name__ == "__main__":
     )
     
    
+    filename = get_results_path('promedio_movil', 'promedio_movil_core_results.txt')
+    
     model_info = {
         'Modelo': 'Promedio Móvil con Tendencia (PromedioMovilCore)',
         'Tipo': 'Estacionalidad semanal + Tendencia anual',
@@ -77,4 +76,4 @@ if __name__ == "__main__":
         'Componentes': 'Promedio estacional + Ajuste de tendencia',
         'Arquitectura': 'BaseFoldEvaluator + PromedioMovilCore'
     }
-    evaluator.guardar_resultados('results/promedio_movil_core_results.txt', model_info=model_info)
+    evaluator.guardar_resultados(str(filename), model_info=model_info)
