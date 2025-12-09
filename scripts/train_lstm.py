@@ -5,13 +5,6 @@ Ejecutar LSTM Refactorizado - Using BaseFoldEvaluator with predefined configurat
 Same functionality as ejecutar_lstm_folds.py + lstm_folds_evaluator.py but refactored
 """
 
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Ejecutar LSTM Refactorizado - Using BaseFoldEvaluator with predefined configurations
-Same functionality as ejecutar_lstm_folds.py + lstm_folds_evaluator.py but refactored
-"""
-
 import sys
 from pathlib import Path
 
